@@ -25,6 +25,14 @@ This document captures durable, tool-agnostic knowledge for navigating and editi
 The `abi/` and `src/` trees are intentionally parallel, so protocol/category placement in one generally indicates where the counterpart belongs in the other.
 Some protocols also use explicit version scopes for major deployments. For example, Polymarket ABIs and bindings live under `prediction/polymarket/v1` and `prediction/polymarket/v2`; unchanged contracts stay in the older version scope instead of being duplicated into a newer one.
 
+For [Aave](../abi/lending/aave/), use `lending/aave/governance` for Ethereum
+`AaveTokenV3` and `lending/aave/v3` for the pool and its aTokens. The existing
+`tokens/erc20/AAVE.json` describes a bridge token. For
+[Compound](../abi/lending/compound/), `lending/compound/v2` covers the original
+cUSDC and cETH contracts and `lending/compound/v3` covers Comet. Check the
+deployment and event shapes in each protocol README before adding a revision.
+Run `cargo test --test lending` for these bindings.
+
 ## Common task routing (where to edit for X)
 
 - Add a new ABI for an existing protocol:
