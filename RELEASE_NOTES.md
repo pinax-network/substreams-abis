@@ -1,3 +1,16 @@
+# v2.1.0
+
+## Ethereum lending bindings
+
+- Use `lending::aave::governance::aavetokenv3` for the AAVE governance token, including `delegateByType` and `DelegateChanged`. Match logs at the proxy address and verify the implementation at the block being decoded. The existing `tokens::erc20::aave` binding still targets the bridge token.
+- Use `lending::compound::v2::cerc20` for the original cUSDC market and `lending::compound::v2::cether` for cETH. These bindings distinguish `mint(uint256)` from payable `mint()` and decode the three-field `AccrueInterest` event used by both deployments.
+
+## Compatibility
+
+The new modules are additive. Existing Aave V3 pool, aToken and Compound V3 Comet bindings are unchanged. The crate still uses `substreams` 0.8 and `substreams-ethereum` 0.12 and now declares Rust 1.83 as its minimum version. Applications remain responsible for storage layout and balance calculations.
+
+Six new regression tests cover governance delegation, transfers, cToken minting, interest accrual, account snapshots and initial exchange rates. CI now regenerates all bindings and checks them against the committed source.
+
 # v2.0.0
 
 ## Breaking Changes
