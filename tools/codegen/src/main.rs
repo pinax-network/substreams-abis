@@ -12,6 +12,8 @@ use substreams_ethereum::Abigen;
 use syn::{File as SynFile, Ident, Index, Item, ItemMod};
 use walkdir::WalkDir;
 
+mod strict;
+
 fn main() -> Result<()> {
     let args: Vec<String> = env::args().collect();
 
@@ -95,15 +97,16 @@ fn main() -> Result<()> {
         Abigen::new(&contract_name, &json_path.to_string_lossy().to_string())?
             .generate()?
             .write_to_file(&output_path)?;
-        append_constructor_module(json_path, &output_path)?;
+        let contract = ethabi::Contract::load(File::open(json_path)?)?;
+        append_constructor_module(&contract, &output_path)?;
+        strict::append(&relative_path, &contract, &output_path)?;
     }
 
     println!("Done!");
     Ok(())
 }
 
-fn append_constructor_module(json_path: &PathBuf, output_path: &PathBuf) -> Result<()> {
-    let contract = ethabi::Contract::load(File::open(json_path)?)?;
+fn append_constructor_module(contract: &ethabi::Contract, output_path: &PathBuf) -> Result<()> {
     let Some(constructor) = contract.constructor.as_ref() else {
         return Ok(());
     };
@@ -179,7 +182,11 @@ fn generate_constructor_module(constructor: &Constructor) -> TokenStream {
         }
     };
 
-    let struct_header = if constructor.inputs.iter().any(|param| is_long_tuple(&param.kind)) {
+    let struct_header = if constructor
+        .inputs
+        .iter()
+        .any(|param| is_long_tuple(&param.kind))
+    {
         quote! {
             #[derive(Clone)]
         }

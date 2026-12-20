@@ -23,7 +23,8 @@ The repository currently includes modules and ABIs for:
 
 - standards and extensions (`standard`)
 - tokens and collections (`tokens`)
-- DEXs and aggregators (`dex`)
+- DEXs and aggregators (`dex`), including [Velodrome Slipstream](abi/dex/velodrome/),
+  [EulerSwap v1](abi/dex/eulerswap/) and the [ERC-4626 asset-to-asset hook](abi/dex/erc4626_hook/)
 - bridges (`bridge`)
 - lending (`lending`), including [Aave V3 and the Ethereum governance token](abi/lending/aave/)
   and [Compound V2 cTokens and V3 Comet](abi/lending/compound/)
@@ -63,6 +64,27 @@ Generated event decoders accept any `substreams_ethereum::LogLike`: an owned
 checks the topic count and data length but not the signature, so call it only
 after `match_log`: on its own it also accepts another event of the same shape,
 such as an ERC-20 `Approval`, as a `Transfer`.
+
+### Strict event decoding
+
+Use `Transfer::match_and_decode_strict(&log)` to require exact topic and
+data lengths, zero address padding and canonical integer widths, including
+sign extension. This opt-in method returns `Option<Self>` on these events.
+
+| Binding | Events |
+| --- | --- |
+| ERC-20 | `Transfer` |
+| Uniswap V2 | `PairCreated`, `Swap` |
+| Uniswap V3 | `Swap` |
+| Uniswap V4 | `Initialize`, `Swap` |
+| PancakeSwap V3 | `PoolCreated`, `Swap` |
+| Velodrome Slipstream | `PoolCreated` |
+| EulerSwap v1 | `Swap` |
+| ERC-4626 asset-to-asset hook | `HookSwap` |
+
+These checks cover the encoding. Consumers still verify the emitter and
+pool and determine direction. In particular, the [hook's signed amounts](abi/dex/erc4626_hook/)
+depend on whether the caller specified the input or output.
 
 ## Compatibility
 

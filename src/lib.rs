@@ -9,5 +9,6 @@ pub mod restaking;
 pub mod stablecoin;
 pub mod staking;
 pub mod standard;
+mod strict;
 pub mod tokens;
 pub mod r#yield;

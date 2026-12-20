@@ -6,6 +6,8 @@ pub mod cow;
 pub mod curvefi;
 pub mod dca_dot_fun;
 pub mod dodo;
+pub mod erc4626_hook;
+pub mod eulerswap;
 pub mod fraxswap;
 pub mod hashflow;
 pub mod justswap;

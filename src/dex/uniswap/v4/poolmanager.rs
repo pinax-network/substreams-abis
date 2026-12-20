@@ -4042,3 +4042,33 @@ pub mod constructor {
         }
     }
 }
+
+impl events::Initialize {
+    /// Check the signature, word lengths, address padding and integer
+    /// widths (including sign extension) before decoding the event.
+    pub fn match_and_decode_strict<L: substreams_ethereum::LogLike>(
+        log: &L,
+    ) -> Option<Self> {
+        use crate::strict::Word::*;
+        crate::strict::decode(
+            log,
+            &[Bytes32, Address, Address],
+            &[Uint(24), Int(24), Address, Uint(160), Int(24)],
+        )
+    }
+}
+
+impl events::Swap {
+    /// Check the signature, word lengths, address padding and integer
+    /// widths (including sign extension) before decoding the event.
+    pub fn match_and_decode_strict<L: substreams_ethereum::LogLike>(
+        log: &L,
+    ) -> Option<Self> {
+        use crate::strict::Word::*;
+        crate::strict::decode(
+            log,
+            &[Bytes32, Address],
+            &[Int(128), Int(128), Uint(160), Uint(128), Int(24), Uint(24)],
+        )
+    }
+}
