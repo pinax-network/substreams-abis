@@ -6,20 +6,13 @@ Instructions for AI agents working on this repository.
 
 | Skill | Description |
 |-------|-------------|
+| [share-dex-abis](share-dex-abis/SKILL.md) | Check or add DEX decoders here before integrating a protocol in `substreams-evm-dex` |
 | [add-abi.md](add-abi.md) | How to add new protocol or token ABIs |
 | [abi-naming.md](abi-naming.md) | Naming conventions, special cases, merge vs. keep rules |
 | [build-and-test.md](build-and-test.md) | Build system, testing, common failures |
 | [pr-workflow.md](pr-workflow.md) | Branch naming, PR process, releases |
 
 ## Quick Reference
-
-### Adding a new DEX ABI
-1. Fetch ABI from block explorer → `abi/dex/{protocol}/{Contract}.json`
-2. Create `src/dex/{protocol}/mod.rs` with `pub mod contractname;`
-3. Add `pub mod {protocol};` to `src/dex/mod.rs`
-4. `cargo build && cargo test`
-5. Create/update `abi/dex/{protocol}/README.md` with contract info and key events
-6. Open PR with `DenisCarriere` as reviewer
 
 ### Adding a new token ABI
 1. Fetch ABI → `abi/tokens/erc20/{TOKEN}.json`

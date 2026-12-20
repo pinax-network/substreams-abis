@@ -2,29 +2,17 @@
 
 How to add a new protocol or token ABI to the repo.
 
-## Prerequisites
-
-- Etherscan API key (works across all chain explorers)
-- Contract must be verified on the block explorer
+For every DEX integration, first [check existing bindings](share-dex-abis/SKILL.md).
+Follow the steps below for missing or changed ABIs.
 
 ## Steps
 
 ### 1. Fetch the ABI
 
-```bash
-curl "https://api.etherscan.io/api?module=contract&action=getabi&address=CONTRACT_ADDR&apikey=KEY"
-```
-
-Chain-specific explorers:
-- **Ethereum:** `api.etherscan.io`
-- **Base:** `api.basescan.org`
-- **Optimism:** `api-optimistic.etherscan.io`
-- **Arbitrum:** `api.arbiscan.io`
-- **Avalanche:** `api.snowtrace.io`
-- **BSC:** `api.bscscan.com`
-- **Polygon:** `api.polygonscan.com`
-
-Parse the response and extract the `result` field. Pretty-print and save as JSON.
+Use the verified contract on the correct chain's explorer. For proxies, fetch the
+implementation ABI active at the block in question. Keep the source link and
+deployment details for the protocol README. Save the ABI array as formatted JSON,
+without the explorer API response envelope.
 
 ### 2. Place the ABI JSON
 
@@ -55,20 +43,8 @@ abi/
 
 ### 3. Generate Rust bindings
 
-Run the codegen tool to generate `.rs` files from the new ABI:
-
-```bash
-# Generate for a specific protocol directory
-cd tools/codegen && cargo run -- ../../abi/dex/newprotocol/
-
-# Or generate for a single file
-cd tools/codegen && cargo run -- ../../abi/dex/newprotocol/Router.json
-
-# Or regenerate ALL (slow, rarely needed)
-cd tools/codegen && cargo run
-```
-
-The tool reads ABI JSON files and generates typed Rust bindings in the corresponding `src/` path.
+Run [the generator](build-and-test.md#codegen) for the new or changed ABI path.
+Commit the generated bindings in the corresponding `src/` path with their ABI JSON.
 
 ### 4. Create/Update mod.rs
 
@@ -81,7 +57,8 @@ pub mod contractname;  // lowercase of the JSON filename stem
 
 If adding to an existing directory, append the new module to the existing `mod.rs`.
 
-If the parent category is new, also add `pub mod {protocol};` to `src/{category}/mod.rs` and `pub mod {category};` to `src/lib.rs`.
+Export a new protocol from `src/{category}/mod.rs` and any version modules from
+the protocol's `mod.rs`. For a new category, also add `pub mod {category};` to `src/lib.rs`.
 
 #### Special cases
 
@@ -100,10 +77,9 @@ If the parent category is new, also add `pub mod {protocol};` to `src/{category}
 
 ### 5. Build and Test
 
-```bash
-cargo build   # compiles the library (no codegen — that's done in step 3)
-cargo test    # run tests
-```
+Cover new event bindings with real receipt logs in `tests/`. Use
+`match_and_decode` and assert the decoded fields. Run the
+[verification commands](build-and-test.md#before-pushing).
 
 ### 6. Update README.md
 

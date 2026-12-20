@@ -4,18 +4,26 @@
 
 Generated `.rs` files are **committed to git**. There is no `build.rs` — codegen is a separate step using `tools/codegen/`.
 
-## Codegen (only when adding new ABIs)
+## Codegen
+
+Run from the repository root. Replace the example path with the ABI file or
+directory you changed.
 
 ```bash
-# Generate bindings for a specific protocol
-cd tools/codegen && cargo run -- ../../abi/dex/newprotocol/
-
-# Generate bindings for a single ABI file
-cd tools/codegen && cargo run -- ../../abi/dex/newprotocol/Router.json
-
-# Regenerate ALL bindings (slow, rarely needed)
-cd tools/codegen && cargo run
+cargo run --locked --manifest-path tools/codegen/Cargo.toml -- abi/dex/uniswap/v3/Pool.json
 ```
+
+The generator writes bindings to `src/`. Check the generated paths and update
+`mod.rs` exports manually. To reproduce the CI check after committing the
+expected output, regenerate the entire tree and check for drift, including
+untracked files.
+
+```bash
+cargo run --locked --manifest-path tools/codegen/Cargo.toml
+git status --porcelain -- src
+```
+
+The status command should print nothing.
 
 ## Build
 
@@ -65,7 +73,7 @@ error: expected identifier, found keyword `yield`
 
 - **Rust version:** 1.85 (specified in `rust-toolchain.toml`)
 - **Target:** `wasm32-unknown-unknown` (for Substreams)
-- **CI:** Single job — test + wasm32 check
+- **CI:** Build & Test (tests and wasm32 check) and Generated bindings (full regeneration)
 
 ## Before Pushing
 
