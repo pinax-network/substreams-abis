@@ -74,6 +74,13 @@ such as an ERC-20 `Approval`, as a `Transfer`.
 The generated bindings expose `substreams` and `substreams-ethereum` types, so a
 crate must use the versions listed for its `substreams-abis` major version.
 
+## DEX integrations
+
+Check [the shared DEX ABI workflow](.agents/skills/share-dex-abis/SKILL.md)
+before adding a protocol to `substreams-evm-dex`. Reuse matching event types
+or add and test missing decoders here first. The consumer pins the approved
+bindings and handles venue attribution and swap normalization.
+
 ## Common maintenance workflow
 
 1. Add or update ABI JSON files in the relevant `abi/...` directory.

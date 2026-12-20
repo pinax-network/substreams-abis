@@ -2,6 +2,10 @@
 
 Start with `docs/repo-navigation.md` for repository structure, edit routing, and command anchors.
 
+For every new or changed DEX protocol, start with
+[share-dex-abis](.agents/skills/share-dex-abis/SKILL.md). Verify or add the shared
+typed decoders here before integrating them in `substreams-evm-dex`.
+
 When making durable documentation updates, keep `README.md` (user-facing overview) and `docs/repo-navigation.md` (maintainer navigation guide) aligned with the current repository layout and workflows.
 
 ## Dependencies

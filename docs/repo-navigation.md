@@ -35,6 +35,12 @@ Run `cargo test --test lending` for these bindings.
 
 ## Common task routing (where to edit for X)
 
+- Integrate a DEX, fork or deployment:
+  - Start with [share-dex-abis](../.agents/skills/share-dex-abis/SKILL.md).
+  - Compare creation and swap events independently. Check the indexed positions
+    before reusing an exported type. Keep receipt tests here and share the same
+    cases with `substreams-evm-dex` and Fireparq.
+
 - Add a new ABI for an existing protocol:
   - edit `abi/<category>/<protocol>/.../*.json`
   - run codegen
