@@ -25,6 +25,17 @@ This document captures durable, tool-agnostic knowledge for navigating and editi
 The `abi/` and `src/` trees are intentionally parallel, so protocol/category placement in one generally indicates where the counterpart belongs in the other.
 Some protocols also use explicit version scopes for major deployments. For example, Polymarket ABIs and bindings live under `prediction/polymarket/v1` and `prediction/polymarket/v2`; unchanged contracts stay in the older version scope instead of being duplicated into a newer one.
 
+[Velodrome Slipstream](../abi/dex/velodrome/), [EulerSwap v1](../abi/dex/eulerswap/)
+and the [ERC-4626 hook](../abi/dex/erc4626_hook/) use event-only ABI extracts.
+For each [strict reader](../README.md#strict-event-decoding),
+[the generator](../tools/codegen/src/strict.rs) selects the ABI path and
+event name, then derives indexed positions and widths from the ABI itself.
+[The private validator](../src/strict.rs) checks canonical words before
+decoding. Keep existing `Event` methods unchanged. For another supported
+static event, add it to the generator's list and regenerate its binding.
+Run `cargo test --test dex_venues --test strict_regression` to check real
+receipts and malformed words.
+
 For [Aave](../abi/lending/aave/), use `lending/aave/governance` for Ethereum
 `AaveTokenV3` and `lending/aave/v3` for the pool and its aTokens. The existing
 `tokens/erc20/AAVE.json` describes a bridge token. For
@@ -95,7 +106,7 @@ Run `cargo test --test lending` for these bindings.
   - manifests/workflows (`Cargo.toml`, `package.json`, `.github/workflows/*.yml`)
 
 - Generated or environment artifacts:
-  - `src/**/*.rs` binding files are code-generated from ABI files (while `mod.rs`/`lib.rs` are still maintained as module wiring)
+  - `src/**/*.rs` binding files are code-generated from ABI files (with `mod.rs`/`lib.rs` maintained as module wiring and `src/strict.rs` maintained by hand)
   - `target/` build artifacts
   - `node_modules/` installed JS dependencies
 

@@ -1,3 +1,17 @@
+# v2.2.0
+
+## DEX event readers
+
+Three new event bindings are available under `substreams_abis::dex`.
+
+- `velodrome::slipstream::clfactory::events::PoolCreated` decodes two indexed tokens, signed indexed tick spacing and the new pool address.
+- `eulerswap::v1::eulerswap::events::Swap` separates the indexed sender and recipient from the four net trade amounts and two reserves.
+- `erc4626_hook::erc4626hook::events::HookSwap` exposes the pool ID, sender, signed token deltas and two LP fee amounts.
+
+## Compatibility
+
+The new bindings, ERC-20 `Transfer` and selected Uniswap and PancakeSwap events offer an opt-in `match_and_decode_strict` reader. It rejects malformed topic and data lengths, address padding, integer widths and sign extension. Existing readers retain their behavior. Consumers still verify the deployment and pool. For this ERC-4626 hook the input sign flips on exact-output trades, so establish direction from independent receipt evidence.
+
 # v2.1.0
 
 ## Ethereum lending bindings

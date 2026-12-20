@@ -1103,3 +1103,13 @@ pub mod events {
         }
     }
 }
+impl events::Transfer {
+    /// Check the signature, word lengths, address padding and integer
+    /// widths (including sign extension) before decoding the event.
+    pub fn match_and_decode_strict<L: substreams_ethereum::LogLike>(
+        log: &L,
+    ) -> Option<Self> {
+        use crate::strict::Word::*;
+        crate::strict::decode(log, &[Address, Address], &[Uint(256)])
+    }
+}
