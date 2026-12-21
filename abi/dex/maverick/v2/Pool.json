@@ -1,0 +1,52 @@
+[
+  {
+    "type": "event",
+    "name": "PoolSwap",
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": false,
+        "name": "sender",
+        "type": "address"
+      },
+      {
+        "indexed": false,
+        "name": "recipient",
+        "type": "address"
+      },
+      {
+        "indexed": false,
+        "name": "params",
+        "type": "tuple",
+        "components": [
+          {
+            "name": "amount",
+            "type": "uint256"
+          },
+          {
+            "name": "tokenAIn",
+            "type": "bool"
+          },
+          {
+            "name": "exactOutput",
+            "type": "bool"
+          },
+          {
+            "name": "tickLimit",
+            "type": "int32"
+          }
+        ]
+      },
+      {
+        "indexed": false,
+        "name": "amountIn",
+        "type": "uint256"
+      },
+      {
+        "indexed": false,
+        "name": "amountOut",
+        "type": "uint256"
+      }
+    ]
+  }
+]

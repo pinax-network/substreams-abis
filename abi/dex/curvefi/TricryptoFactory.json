@@ -1,0 +1,74 @@
+[
+  {
+    "name": "TricryptoPoolDeployed",
+    "type": "event",
+    "inputs": [
+      {
+        "name": "pool",
+        "type": "address",
+        "indexed": false
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "indexed": false
+      },
+      {
+        "name": "symbol",
+        "type": "string",
+        "indexed": false
+      },
+      {
+        "name": "weth",
+        "type": "address",
+        "indexed": false
+      },
+      {
+        "name": "coins",
+        "type": "address[3]",
+        "indexed": false
+      },
+      {
+        "name": "math",
+        "type": "address",
+        "indexed": false
+      },
+      {
+        "name": "salt",
+        "type": "bytes32",
+        "indexed": false
+      },
+      {
+        "name": "packed_precisions",
+        "type": "uint256",
+        "indexed": false
+      },
+      {
+        "name": "packed_A_gamma",
+        "type": "uint256",
+        "indexed": false
+      },
+      {
+        "name": "packed_fee_params",
+        "type": "uint256",
+        "indexed": false
+      },
+      {
+        "name": "packed_rebalancing_params",
+        "type": "uint256",
+        "indexed": false
+      },
+      {
+        "name": "packed_prices",
+        "type": "uint256",
+        "indexed": false
+      },
+      {
+        "name": "deployer",
+        "type": "address",
+        "indexed": false
+      }
+    ],
+    "anonymous": false
+  }
+]
