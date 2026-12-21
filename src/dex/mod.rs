@@ -19,6 +19,7 @@ pub mod metric;
 pub mod oneinch;
 pub mod pancakeswap;
 pub mod paraswap;
+pub mod propamm;
 pub mod seaport;
 pub mod shibaswap;
 pub mod sunpump;

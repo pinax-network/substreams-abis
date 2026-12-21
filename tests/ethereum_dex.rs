@@ -382,3 +382,42 @@ fn strict_strings_require_utf8_zero_padding_and_canonical_offsets() {
         assert!(TricryptoPoolDeployed::match_and_decode_strict(&bad).is_none());
     }
 }
+
+#[test]
+fn propamm_preserves_the_actual_output_and_indexed_token_order() {
+    use substreams_abis::dex::propamm::ipropamm::events::Swapped;
+    use substreams_ethereum::pb::eth::v2::Log;
+    // Ethereum block 26653511 after transfers 2544 and 2545.
+    // https://etherscan.io/tx/0xca85f2f84457b08c2df7945a8407405d28ea9d067412095c8e2a3cbe8f16492d#eventlog
+    let log = Log {
+        address: hex!("4367985a63063fc970b009c6e599e9225181f551").to_vec(),
+        block_index: 2546,
+        topics: vec![
+            hex!("1eeaa4acf3c225a4033105c2647625dbb298dec93b14e16253c4231e26c02b1d").to_vec(),
+            hex!("000000000000000000000000a245f2b9165a2f90cfba0ee52f80eb0a3f2a4328").to_vec(),
+            hex!("000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead9083c756cc2").to_vec(),
+            hex!("000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48").to_vec(),
+        ],
+        data: hex!("0000000000000000000000000000000000000000000000000bce7094041909000000000000000000000000000000000000000000000000000000000048d91a2b00000000000000000000000000000003f1ec2379e79f58e12ec6c4f51ee92149").to_vec(),
+        ..Default::default()
+    };
+    let trade = check(&log, Swapped::match_and_decode_strict, &[1, 2, 3], &[2]);
+    assert_eq!(
+        trade.sender,
+        hex!("a245f2b9165a2f90cfba0ee52f80eb0a3f2a4328")
+    );
+    assert_eq!(
+        trade.token_in,
+        hex!("c02aaa39b223fe8d0a0e5c4f27ead9083c756cc2")
+    );
+    assert_eq!(
+        trade.token_out,
+        hex!("a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48")
+    );
+    assert_eq!(
+        trade.recipient,
+        hex!("00000003f1ec2379e79f58e12ec6c4f51ee92149")
+    );
+    assert_eq!(trade.amount_in.to_string(), "850741160645822720");
+    assert_eq!(trade.amount_out.to_string(), "1222187563");
+}

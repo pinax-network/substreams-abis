@@ -146,3 +146,62 @@ fn erc4626_hook_keeps_the_full_pool_id_signed_deltas_and_unsigned_fees() {
     assert_eq!(event.hook_l_pfee_amount0, u128::MAX);
     assert_eq!(event.hook_l_pfee_amount1, 2);
 }
+
+#[test]
+fn classic_velodrome_uses_the_factory_tokens_and_indexed_stable_flag() {
+    use substreams_abis::dex::velodrome::{
+        pool::events::Swap as ClassicSwap, poolfactory::events::PoolCreated as Classic,
+    };
+    // Unichain block 10529342
+    // https://uniscan.xyz/tx/0xaf5794f129fea824c0452caa8ff16c9191c9f60615fde199b1ca956ca11dc837#eventlog
+    let mut creation = Log {
+        address: hex!("31832f2a97fd20664d76cc421207669b55ce4bc0").to_vec(),
+        block_index: 3,
+        topics: vec![
+            hex!("2128d88d14c80cb081c1252a5acff7a264671bf199ce226b53788fb26065005e").to_vec(),
+            hex!("000000000000000000000000078d782b760474a361dda0af3839290b0ef57ad6").to_vec(),
+            hex!("0000000000000000000000004200000000000000000000000000000000000006").to_vec(),
+            hex!("0000000000000000000000000000000000000000000000000000000000000000").to_vec(),
+        ],
+        data: hex!("00000000000000000000000013a6bc52c243a809394f3f656606213aebd3e84d0000000000000000000000000000000000000000000000000000000000000001").to_vec(),
+        ..Default::default()
+    };
+    // Unichain block 66892113
+    // https://uniscan.xyz/tx/0x2370aaabb59d942504edda39e22744de231f526a70c569bf18729edc22880cb3#eventlog
+    let swap = Log {
+        address: hex!("13a6bc52c243a809394f3f656606213aebd3e84d").to_vec(),
+        block_index: 113,
+        topics: vec![
+            hex!("b3e2773606abfd36b5bd91394b3a54d1398336c65005baf7bf7a05efeffaf75b").to_vec(),
+            hex!("00000000000000000000000027c52abeea146737c72e699d0dacdc1cb9e29cec").to_vec(),
+            hex!("00000000000000000000000027c52abeea146737c72e699d0dacdc1cb9e29cec").to_vec(),
+        ],
+        data: hex!("0000000000000000000000000000000000000000000000000000000000003d83000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000096b40208aa1").to_vec(),
+        ..Default::default()
+    };
+
+    let pool = check(
+        &creation,
+        Classic::match_and_decode_strict,
+        &[1, 2, 3],
+        &[0],
+    );
+    assert_eq!(
+        pool.token0,
+        hex!("078d782b760474a361dda0af3839290b0ef57ad6")
+    );
+    assert_eq!(
+        pool.token1,
+        hex!("4200000000000000000000000000000000000006")
+    );
+    assert_eq!(pool.pool, swap.address);
+    assert!(!pool.stable);
+    assert!(PoolCreated::match_and_decode_strict(&creation).is_none());
+    creation.topics[3][31] = 2;
+    assert!(Classic::match_and_decode_strict(&creation).is_none());
+    let trade = check(&swap, ClassicSwap::match_and_decode_strict, &[1, 2], &[]);
+    assert_eq!(trade.amount0_in.to_string(), "15747");
+    assert_eq!(trade.amount1_out.to_string(), "10356242025121");
+    assert_eq!(trade.amount0_out.to_string(), "0");
+    assert_eq!(trade.amount1_in.to_string(), "0");
+}

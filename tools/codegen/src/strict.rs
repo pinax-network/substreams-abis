@@ -12,9 +12,9 @@ use std::path::Path;
 
 pub fn append(relative: &Path, contract: &Contract, output: &Path) -> Result<()> {
     let names: &[&str] = match relative.to_string_lossy().replace('\\', "/").as_str() {
-        "dex/velodrome/slipstream/CLFactory.json" | "dex/pancakeswap/v3/Factory.json" => {
-            &["PoolCreated"]
-        }
+        "dex/velodrome/PoolFactory.json"
+        | "dex/velodrome/slipstream/CLFactory.json"
+        | "dex/pancakeswap/v3/Factory.json" => &["PoolCreated"],
         "dex/erc4626_hook/ERC4626Hook.json" => &["HookSwap"],
         "dex/algebra/Factory.json" => &["CustomPool", "Pool"],
         "dex/balancer/v1/BFactory.json" => &["LOG_NEW_POOL"],
@@ -30,10 +30,12 @@ pub fn append(relative: &Path, contract: &Contract, output: &Path) -> Result<()>
         "dex/fluid/Factory.json" => &["DexT1Deployed"],
         "dex/maverick/v2/Factory.json" | "dex/metric/Factory.json" => &["PoolCreated"],
         "dex/maverick/v2/Pool.json" => &["PoolSwap"],
+        "dex/propamm/IPropAMM.json" => &["Swapped"],
         "standard/ERC20.json" => &["Transfer"],
         "dex/uniswap/v2/Factory.json" => &["PairCreated"],
         "dex/uniswap/v4/PoolManager.json" => &["Initialize", "Swap"],
         "dex/algebra/Pool.json"
+        | "dex/velodrome/Pool.json"
         | "dex/fluid/Dex.json"
         | "dex/metric/Pool.json"
         | "dex/eulerswap/v1/EulerSwap.json"
