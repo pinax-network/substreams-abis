@@ -81,6 +81,19 @@ sign extension. This opt-in method returns `Option<Self>` on these events.
 | Velodrome Slipstream | `PoolCreated` |
 | EulerSwap v1 | `Swap` |
 | ERC-4626 asset-to-asset hook | `HookSwap` |
+| [Algebra](abi/dex/algebra/) | `Pool`, `CustomPool`, nine-field `Swap` |
+| [Balancer V1](abi/dex/balancer/) | `LogNewPool`, `LogSwap` |
+| [Balancer V2](abi/dex/balancer/) | `PoolRegistered`, `TokensRegistered`, `Swap` |
+| [Curve CryptoSwap NG](abi/dex/curvefi/) | `TwocryptoPoolDeployed`, `TricryptoPoolDeployed`, seven-field `TokenExchange` |
+| [DODO V2](abi/dex/dodo/) | `NewDpp`, `NewDsp`, `NewDvm`, `DodoSwap` |
+| [Fluid T1](abi/dex/fluid/) | `DexT1Deployed`, `Swap` |
+| [Maverick V2](abi/dex/maverick/) | `PoolCreated`, `PoolSwap` |
+| [Metric OMM](abi/dex/metric/) | `PoolCreated`, `Swap` |
+
+[The Ethereum tests](tests/ethereum_dex.rs) show how to decode a creation
+event and a swap at the same pool. For the events above, strict readers also
+check booleans, tuple members, array lengths and offsets, and UTF-8 strings
+with zero padding.
 
 These checks cover the encoding. Consumers still verify the emitter and
 pool and determine direction. In particular, the [hook's signed amounts](abi/dex/erc4626_hook/)

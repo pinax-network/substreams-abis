@@ -1,3 +1,11 @@
+# v2.3.0
+
+## DEX event readers
+
+Add 22 event layouts for Algebra, Metric, Curve CryptoSwap NG, Balancer V1 and V2, DODO V2, Fluid T1, Maverick V2 and IPropAMM. Velodrome classic pool creation and swap events now have strict readers alongside Slipstream.
+
+The new opt-in readers validate indexed field layouts, integer widths, booleans, tuples, array bounds, dynamic offsets and string padding. Existing reader APIs remain available. Select the emitter, deployment block and execution type in the consumer. A decoded contract event alone cannot establish a pool identity.
+
 # v2.2.0
 
 ## DEX event readers

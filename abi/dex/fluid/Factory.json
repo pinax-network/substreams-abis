@@ -1,0 +1,29 @@
+[
+  {
+    "name": "DexT1Deployed",
+    "type": "event",
+    "anonymous": false,
+    "inputs": [
+      {
+        "name": "dex",
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "dexId",
+        "type": "uint256",
+        "indexed": false
+      },
+      {
+        "name": "supplyToken",
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "borrowToken",
+        "type": "address",
+        "indexed": true
+      }
+    ]
+  }
+]

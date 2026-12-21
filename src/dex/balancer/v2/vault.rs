@@ -4447,3 +4447,36 @@ pub mod constructor {
         }
     }
 }
+
+impl events::PoolRegistered {
+    /// Check the signature, word lengths, address padding and integer
+    /// widths (including sign extension) before decoding the event.
+    pub fn match_and_decode_strict<L: substreams_ethereum::LogLike>(
+        log: &L,
+    ) -> Option<Self> {
+        use crate::strict::Word::*;
+        crate::strict::decode(log, &[Bytes32, Address], &[Uint(8)])
+    }
+}
+
+impl events::TokensRegistered {
+    /// Check the signature, word lengths, address padding and integer
+    /// widths (including sign extension) before decoding the event.
+    pub fn match_and_decode_strict<L: substreams_ethereum::LogLike>(
+        log: &L,
+    ) -> Option<Self> {
+        use crate::strict::Word::*;
+        crate::strict::decode(log, &[Bytes32], &[Array(&Address), Array(&Address)])
+    }
+}
+
+impl events::Swap {
+    /// Check the signature, word lengths, address padding and integer
+    /// widths (including sign extension) before decoding the event.
+    pub fn match_and_decode_strict<L: substreams_ethereum::LogLike>(
+        log: &L,
+    ) -> Option<Self> {
+        use crate::strict::Word::*;
+        crate::strict::decode(log, &[Bytes32, Address, Address], &[Uint(256), Uint(256)])
+    }
+}

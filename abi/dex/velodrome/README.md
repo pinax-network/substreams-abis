@@ -7,6 +7,7 @@ The central trading and liquidity marketplace on Optimism, using the ve(3,3) mod
 | Contract | Address | Chain | Explorer |
 |----------|---------|-------|----------|
 | Router | `0xa062aE8A9c5e11aaA026fc2670B0D65cCc8B2858` | Optimism | [Optimistic Etherscan](https://optimistic.etherscan.io/address/0xa062aE8A9c5e11aaA026fc2670B0D65cCc8B2858) |
+| PoolFactory | [0x31832f2a97fd20664d76cc421207669b55ce4bc0](https://github.com/velodrome-finance/indexer/blob/main/config.yaml) | Unichain (130) | [Uniscan](https://uniscan.xyz/address/0x31832f2a97fd20664d76cc421207669b55ce4bc0#code) |
 | PoolFactory | Various deployments | Optimism | — |
 | Slipstream CLFactory | `0x04625b046c69577efc40e6c0bb83cdbafab5a55f` | Unichain (130) | [Uniscan](https://uniscan.xyz/address/0x04625b046c69577efc40e6c0bb83cdbafab5a55f#code) |
 

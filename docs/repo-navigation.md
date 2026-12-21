@@ -31,10 +31,17 @@ For each [strict reader](../README.md#strict-event-decoding),
 [the generator](../tools/codegen/src/strict.rs) selects the ABI path and
 event name, then derives indexed positions and widths from the ABI itself.
 [The private validator](../src/strict.rs) checks canonical words before
-decoding. Keep existing `Event` methods unchanged. For another supported
-static event, add it to the generator's list and regenerate its binding.
-Run `cargo test --test dex_venues --test strict_regression` to check real
-receipts and malformed words.
+decoding. Keep existing `Event` methods unchanged. To add a strict reader,
+add the event to the generator's list and regenerate its binding. It supports
+single-word fields, static tuples and fixed arrays of those fields, dynamic
+arrays of single-word elements, and strings. Dynamic offsets and lengths must
+describe contiguous, non-overlapping tails in declaration order. Reject
+unsupported shapes at generation time.
+
+Run `cargo test --test dex_venues --test strict_regression --test ethereum_dex`
+to check real receipts and malformed words. [Ethereum fixtures](../tests/fixtures/ethereum_dex.rs)
+pair each swap with its factory or vault events. Keep the original block,
+transaction, log index, emitter, topics and data together for each sample.
 
 For [Aave](../abi/lending/aave/), use `lending/aave/governance` for Ethereum
 `AaveTokenV3` and `lending/aave/v3` for the pool and its aTokens. The existing

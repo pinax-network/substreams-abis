@@ -1,6 +1,9 @@
 pub mod cryptoswap;
 pub mod cryptoswapfactory;
+pub mod cryptoswapng;
 pub mod factory;
 pub mod metapoolregistry;
 pub mod pool;
 pub mod stableswap;
+pub mod tricryptofactory;
+pub mod twocryptofactory;

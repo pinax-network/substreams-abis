@@ -29,8 +29,10 @@ pub fn check<T: Event + Debug + PartialEq>(
     let mut wrong_size = log.clone();
     wrong_size.data.push(0);
     assert!(strict(&wrong_size).is_none());
-    wrong_size.data.truncate(log.data.len() - 1);
-    assert!(strict(&wrong_size).is_none());
+    if !log.data.is_empty() {
+        wrong_size.data.truncate(log.data.len() - 1);
+        assert!(strict(&wrong_size).is_none());
+    }
     for i in 0..log.topics.len() {
         let mut malformed = log.clone();
         malformed.topics[i].push(0);

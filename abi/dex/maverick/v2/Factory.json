@@ -1,0 +1,64 @@
+[
+  {
+    "type": "event",
+    "name": "PoolCreated",
+    "anonymous": false,
+    "inputs": [
+      {
+        "name": "poolAddress",
+        "type": "address",
+        "indexed": false
+      },
+      {
+        "name": "protocolFeeRatio",
+        "type": "uint8",
+        "indexed": false
+      },
+      {
+        "name": "feeAIn",
+        "type": "uint256",
+        "indexed": false
+      },
+      {
+        "name": "feeBIn",
+        "type": "uint256",
+        "indexed": false
+      },
+      {
+        "name": "tickSpacing",
+        "type": "uint256",
+        "indexed": false
+      },
+      {
+        "name": "lookback",
+        "type": "uint256",
+        "indexed": false
+      },
+      {
+        "name": "activeTick",
+        "type": "int32",
+        "indexed": false
+      },
+      {
+        "name": "tokenA",
+        "type": "address",
+        "indexed": false
+      },
+      {
+        "name": "tokenB",
+        "type": "address",
+        "indexed": false
+      },
+      {
+        "name": "kinds",
+        "type": "uint8",
+        "indexed": false
+      },
+      {
+        "name": "accessor",
+        "type": "address",
+        "indexed": false
+      }
+    ]
+  }
+]
