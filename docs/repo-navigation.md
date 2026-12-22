@@ -25,6 +25,8 @@ This document captures durable, tool-agnostic knowledge for navigating and editi
 The `abi/` and `src/` trees are intentionally parallel, so protocol/category placement in one generally indicates where the counterpart belongs in the other.
 Some protocols also use explicit version scopes for major deployments. For example, Polymarket ABIs and bindings live under `prediction/polymarket/v1` and `prediction/polymarket/v2`; unchanged contracts stay in the older version scope instead of being duplicated into a newer one.
 
+### Strict event readers
+
 [Velodrome Slipstream](../abi/dex/velodrome/), [EulerSwap v1](../abi/dex/eulerswap/)
 and the [ERC-4626 hook](../abi/dex/erc4626_hook/) use event-only ABI extracts.
 For each [strict reader](../README.md#strict-event-decoding),
@@ -42,6 +44,8 @@ Run `cargo test --test dex_venues --test strict_regression --test ethereum_dex`
 to check real receipts and malformed words. [Ethereum fixtures](../tests/fixtures/ethereum_dex.rs)
 pair each swap with its factory or vault events. Keep the original block,
 transaction, log index, emitter, topics and data together for each sample.
+
+### Lending bindings
 
 For [Aave](../abi/lending/aave/), use `lending/aave/governance` for Ethereum
 `AaveTokenV3` and `lending/aave/v3` for the pool and its aTokens. The existing

@@ -77,9 +77,10 @@ the protocol's `mod.rs`. For a new category, also add `pub mod {category};` to `
 
 ### 5. Build and Test
 
-Cover new event bindings with real receipt logs in `tests/`. Use
-`match_and_decode` and assert the decoded fields. Run the
-[verification commands](build-and-test.md#before-pushing).
+Cover new event bindings with real receipt logs in `tests/`. Check the fields
+with `match_and_decode`. For DEX venues, also follow the
+[strict reader checks](share-dex-abis/SKILL.md#prove-the-decoder-here-first).
+Run the [verification commands](build-and-test.md#before-pushing).
 
 ### 6. Update README.md
 

@@ -78,6 +78,7 @@ sign extension. This opt-in method returns `Option<Self>` on these events.
 | Uniswap V3 | `Swap` |
 | Uniswap V4 | `Initialize`, `Swap` |
 | PancakeSwap V3 | `PoolCreated`, `Swap` |
+| [Velodrome Classic](abi/dex/velodrome/) | `PoolCreated`, `Swap` |
 | Velodrome Slipstream | `PoolCreated` |
 | EulerSwap v1 | `Swap` |
 | ERC-4626 asset-to-asset hook | `HookSwap` |
@@ -87,6 +88,7 @@ sign extension. This opt-in method returns `Option<Self>` on these events.
 | [Curve CryptoSwap NG](abi/dex/curvefi/) | `TwocryptoPoolDeployed`, `TricryptoPoolDeployed`, seven-field `TokenExchange` |
 | [DODO V2](abi/dex/dodo/) | `NewDpp`, `NewDsp`, `NewDvm`, `DodoSwap` |
 | [Fluid T1](abi/dex/fluid/) | `DexT1Deployed`, `Swap` |
+| [IPropAMM](abi/dex/propamm/) | `Swapped` |
 | [Maverick V2](abi/dex/maverick/) | `PoolCreated`, `PoolSwap` |
 | [Metric OMM](abi/dex/metric/) | `PoolCreated`, `Swap` |
 
@@ -112,9 +114,10 @@ crate must use the versions listed for its `substreams-abis` major version.
 ## DEX integrations
 
 Check [the shared DEX ABI workflow](.agents/skills/share-dex-abis/SKILL.md)
-before adding a protocol to `substreams-evm-dex`. Reuse matching event types
-or add and test missing decoders here first. The consumer pins the approved
-bindings and handles venue attribution and swap normalization.
+before adding a protocol to `substreams-evm-dex`. Its opt-in venue packages
+use [strict event readers](#strict-event-decoding). Add and test missing
+readers here first. The consumer pins the approved bindings and handles
+venue attribution and swap normalization.
 
 ## Common maintenance workflow
 
