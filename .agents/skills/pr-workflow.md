@@ -57,4 +57,10 @@ git -c http.postBuffer=524288000 push
 - Only create releases when instructed
 - Tag format: `v{major}.{minor}.{patch}`
 - Include `RELEASE_NOTES.md` content in the release body
-- Releases are created via GitHub API, not git tags
+- Use the GitHub API to publish the release against the reviewed commit
+  with a tag matching [Cargo.toml](../../Cargo.toml). Publication triggers
+  [the crates.io workflow](../../.github/workflows/publish.yml). A tag alone
+  does not trigger it.
+- Verify the workflow succeeded and the exact version appears on
+  [crates.io](https://crates.io/crates/substreams-abis) before reporting
+  registry availability. Record the tag and resolved commit for consumers.
